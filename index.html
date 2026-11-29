@@ -103,7 +103,7 @@ function usDst(t=Date.now()){const y=new Date(t).getUTCFullYear();return t>=nth(
 const hm=h=>String(Math.floor(h)%24).padStart(2,'0')+':'+(h%1?'30':'00');
 function usWin(){return usDst()?[20.5,27]:[21.5,28]}
 function autoSess(){const d=new Date(),h=(d.getUTCHours()+7)%24+d.getUTCMinutes()/60,u=usWin();return h>=6&&h<14?'ASIA':h>=14&&h<u[0]?'EROPA':(h>=u[0]||h<u[1]-24)?'US':''}
-function renderSess(){const u=usWin();$('se').textContent='14:00 - '+hm(u[0])+' WIB';$('su').textContent=hm(u[0])+' - '+hm(u[1])+' WIB ('+(usDst()?'musim panas AS':'musim dingin AS')+')'}
+function renderSess(){const u=usWin();$('se').textContent='14:00 - '+hm(u[0])+' WIB';$('su').textContent=hm(u[0])+' - '+hm(u[1])+' WIB ('+(usDst()?'Summer':'Winter')+')'}
 setInterval(()=>{$('clk').textContent=tm(Date.now())+' WIB';$('tss').textContent={ASIA:'Asia',EROPA:'Eropa',US:'US','':'Di luar sesi'}[autoSess()]},1000);
 function pickSess(s){sess=s;document.querySelectorAll('.ss').forEach(x=>x.classList.toggle('on',x.dataset.s===s))}
 document.querySelectorAll('.ss').forEach(x=>x.onclick=()=>pickSess(x.dataset.s));
