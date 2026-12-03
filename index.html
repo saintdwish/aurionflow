@@ -3,8 +3,9 @@
 <style>
 :root{--tx:#f2f4f8;--mu:#9aa3b2;--ln:rgba(220,228,240,.25);--up:#4ade80;--dn:#f87171;--yl:#facc15}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
-body{background:radial-gradient(circle at 20% 0,#1b1f27,#0a0a0a 60%) fixed;color:var(--tx);font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-.pn{background:#101216cc;border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+body{background:#0a0a0a;color:var(--tx);font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(bg.png) center/cover no-repeat}body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 45%,rgba(225,234,248,.06) 50%,transparent 55%)}
+.pn{position:relative;background:linear-gradient(#0a0a0a80,#0a0a0a80),url(kolom.png) center/cover;border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 0 22px #ffffff0d,inset 0 1px #ffffff1f}
 h3{font-size:11px;letter-spacing:.14em;color:var(--mu);margin-bottom:10px;font-weight:600}
 .big{font-size:26px;font-weight:700}.up{color:var(--up)}.dn{color:var(--dn)}.yl{color:var(--yl)}.mu{color:var(--mu)}
 .r,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;font-size:13px;flex-wrap:wrap}.sp{flex:1}
@@ -16,11 +17,11 @@ button.go{background:#fff;color:#080808;font-weight:800}.tfs{display:inline-flex
 .na{padding:26px;text-align:center;color:var(--yl);font-weight:700;letter-spacing:.1em;font-size:13px}
 .ch{width:100%;height:380px}.ch.tall{height:430px}.ch.short{height:150px;margin-top:6px}
 #login{position:fixed;inset:0;display:grid;place-items:center;padding:16px}#login form{width:min(340px,100%);display:grid;gap:10px}#le{color:var(--dn);font-size:12px}
-#side{position:fixed;left:0;top:0;bottom:0;width:190px;padding:18px 10px;background:#0a0a0acc;border-right:1px solid var(--ln);z-index:5;display:flex;flex-direction:column;gap:5px}
-#side b.lg{letter-spacing:.2em;margin:0 0 14px 8px}#side a,#bnav a{padding:10px 12px;border-radius:11px;color:var(--mu);cursor:pointer;border:1px solid transparent;font-size:13px}
-#side a.on,#bnav a.on{color:#fff;border-color:var(--ln);background:#ffffff12}
+#side{position:fixed;left:0;top:0;bottom:0;width:190px;padding:18px 10px;background:linear-gradient(#0a0a0a8c,#0a0a0a8c),url(side.png) center/cover;border-right:1px solid var(--ln);z-index:5;display:flex;flex-direction:column;gap:5px}
+#side img{width:150px;max-width:100%;object-fit:contain;align-self:flex-start;margin:0 0 14px 4px}#side a{display:flex;align-items:center;gap:10px}#bnav a{display:flex;flex-direction:column;align-items:center;gap:3px}i[data-i]{display:inline-flex;font-style:normal}#side svg.i{width:18px;height:18px;margin:0}#bnav svg.i{width:20px;height:20px;margin:0}.ci{position:absolute;right:14px;top:12px;opacity:.2;pointer-events:none}.ci svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}#side a,#bnav a{padding:10px 12px;border-radius:11px;color:var(--mu);cursor:pointer;border:1px solid transparent;font-size:13px}
+#side a.on,#bnav a.on{color:#fff;border-color:var(--ln);background:#ffffff12;box-shadow:0 0 16px #ffffff33}
 #main{margin-left:190px;padding:16px}#top{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-#bnav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:6;justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom));background:#0a0a0af2;border-top:1px solid var(--ln)}#bnav a{font-size:10px;padding:8px 5px;text-align:center}
+#bnav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:6;justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(#0a0a0acc,#0a0a0acc),url(side.png) center/cover;border-top:1px solid var(--ln)}#bnav a{font-size:10px;padding:8px 5px;text-align:center}
 body.m #side{display:none}body.m #main{margin-left:0;padding:12px 12px 80px}body.m #bnav{display:flex}body.m.sbo #side{display:flex}body.nosb #side{display:none}body.nosb #main{margin-left:0}body.m .two{grid-template-columns:1fr}
 #alp{position:fixed;right:14px;top:56px;width:min(380px,94vw);max-height:60vh;overflow:auto;z-index:9}.al{padding:6px 0;border-bottom:1px dashed #ffffff2e;font-size:12px}
 .view{display:none}.view.on{display:block}canvas{width:100%;height:110px;display:block}
@@ -40,9 +41,9 @@ table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}th{colo
 .imp{display:inline-block;width:14px;height:14px;border-radius:3px}.imp.High{background:#ef4444}.imp.Medium{background:#f97316}.imp.Low{background:#facc15}
 tr.past td{opacity:.5}tr.nx td{background:#ffffff14}
 </style></head><body>
-<div id="login" hidden><form class="pn" id="lf"><b style="letter-spacing:.2em;text-align:center">AURIONFLOW</b><input id="lu" placeholder="Username atau email" autocomplete="username" required><input id="lp" type="password" placeholder="Password" autocomplete="current-password" required><button class="bt go" type="submit">MASUK</button><div id="le"></div></form></div>
+<div id="login" hidden><form class="pn" id="lf"><img onerror="this.style.display='none'" src="logo.png" alt="AurionFlow" style="width:150px;margin:auto"><input id="lu" placeholder="Username atau email" autocomplete="username" required><input id="lp" type="password" placeholder="Password" autocomplete="current-password" required><button class="bt go" type="submit">MASUK</button><div id="le"></div></form></div>
 <div id="app" hidden>
-<aside id="side"><b class="lg">AURIONFLOW</b><a data-v="dash" class="on">Dashboard</a><a data-v="chart">Chart</a><a data-v="depth">Depth</a><a data-v="news">News</a><a data-v="ana">Analisa</a><a data-v="sig">Signal<span id="sgdot" class="dotg" hidden></span></a><a data-v="jur">Jurnal</a><span class="sp"></span><a id="pushb">Aktifkan notifikasi</a><a id="testb">Uji notifikasi</a><a id="modeb">Tampilan: Otomatis</a><a id="outb">Keluar</a></aside>
+<aside id="side"><img onerror="this.style.display='none'" src="logo.png" alt="AurionFlow"><a data-v="dash" class="on"><i data-i="dash"></i>Dashboard</a><a data-v="chart"><i data-i="chart"></i>Chart</a><a data-v="depth"><i data-i="depth"></i>Depth</a><a data-v="news"><i data-i="news"></i>News</a><a data-v="ana"><i data-i="ana"></i>Analisa</a><a data-v="sig"><i data-i="radio"></i>Signal<span id="sgdot" class="dotg" hidden></span></a><a data-v="jur"><i data-i="jur"></i>Jurnal</a><span class="sp"></span><a id="pushb">Aktifkan notifikasi</a><a id="testb">Uji notifikasi</a><a id="modeb">Tampilan: Otomatis</a><a id="outb">Keluar</a></aside>
 <div id="main"><header id="top"><button class="bt" id="hb">&#9776;</button><b id="ttl">Dashboard</b><span class="sp"></span><span class="chip" id="clk">--</span><span class="chip" id="tss">-</span><span class="chip" id="tpx">Harga -</span><span class="chip" id="dot">Offline</span><button class="bt" id="bell">Alert <span id="bn">0</span></button></header><div id="alp" class="pn" hidden></div>
 
 <section id="v-dash" class="view on">
@@ -79,7 +80,7 @@ tr.past td{opacity:.5}tr.nx td{background:#ffffff14}
 <section id="v-jur" class="view"><div class="pn row"><select id="jacc"></select><span class="chip" id="jst">-</span></div><div class="g" id="jc"></div>
 <div class="two"><div class="pn"><h3>KALKULATOR LOT</h3><div class="tri"><div><label>Risiko %</label><input id="kr" value="1" inputmode="decimal"></div><div><label>Entry</label><input id="ke" inputmode="decimal"></div><div><label>Stop Loss</label><input id="ks" inputmode="decimal"></div></div><div class="r" style="margin-top:10px"><span class="mu">Lot disarankan</span><b class="big" id="kl">-</b></div><div class="r"><span class="mu">Risiko</span><span id="kd">-</span></div></div><div class="pn"><h3>KURVA BALANCE</h3><canvas id="jcv"></canvas></div></div>
 <div class="pn"><h3>POSISI TERBUKA</h3><div id="jp" class="mu">-</div></div><div class="pn"><h3>TRANSAKSI TERAKHIR</h3><div style="overflow-x:auto"><table id="jt"></table></div></div></section>
-</div><nav id="bnav"><a data-v="dash" class="on">Dashboard</a><a data-v="chart">Chart</a><a data-v="depth">Depth</a><a data-v="news">News</a><a data-v="ana">Analisa</a><a data-v="sig">Signal</a><a data-v="jur">Jurnal</a></nav></div>
+</div><nav id="bnav"><a data-v="dash" class="on"><i data-i="dash"></i>Dashboard</a><a data-v="chart"><i data-i="chart"></i>Chart</a><a data-v="depth"><i data-i="depth"></i>Depth</a><a data-v="news"><i data-i="news"></i>News</a><a data-v="ana"><i data-i="ana"></i>Analisa</a><a data-v="sig"><i data-i="radio"></i>Signal</a><a data-v="jur"><i data-i="jur"></i>Jurnal</a></nav></div>
 <script>
 const API='https://enviable-umbilical-erupt.ngrok-free.dev';
 const $=i=>document.getElementById(i),f=(x,d=2)=>Number(x).toFixed(d),sg=v=>(v>=0?'+':'')+f(v),cls=v=>v>=0?'up':'dn';
@@ -213,7 +214,7 @@ setInterval(pollAct,5000);
 
 /* ---------- Signal ---------- */
 let sgTab='',sgPage=1,sgSel=0,sgS=null,sgStat=null,sgH=null,sgN=0;
-const IC={copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',price:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.8S9.5 13 9.5 14s1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',dom:'<path d="M4 6h16M4 12h16M4 18h16"/>',trend:'<path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/>'};
+const IC={radio:'<path d="M4.9 16.1A8 8 0 0 1 4.9 7.9M7.8 13.7a4 4 0 0 1 0-3.4M19.1 7.9a8 8 0 0 1 0 8.2M16.2 10.3a4 4 0 0 1 0 3.4"/><circle cx="12" cy="12" r="1.5"/><path d="M12 14v7"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',ana:'<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>',jur:'<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h7M8 12h7"/>',chart:'<path d="M7 4v16M17 4v16"/><rect x="5" y="8" width="4" height="7" rx="1"/><rect x="15" y="6" width="4" height="9" rx="1"/>',depth:'<path d="M3 6h8M3 12h13M3 18h18"/>',news:'<path d="M4 5h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2z"/><path d="M8 9h7M8 13h7M8 17h4"/>',wallet:'<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-3v3"/><circle cx="17" cy="13.5" r="1.2"/>',trend:'<path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/>',pct:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/>',pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/>',dom:'<path d="M4 6h16M4 12h16M4 18h16"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',price:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.8S9.5 13 9.5 14s1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
 const sv=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]}</svg>`,CHI={hvn:'layers',abs:'shield',imb:'dom',cvd:'trend'},sgList=()=>sigs.filter(s=>!sgTab||s.tab===sgTab);
 const ST={WAITING:'Menunggu',NEAR:'Mendekat',ENTRY:'Entry',TP:'TP',SL:'SL',CANCELLED:'Batal',EXPIRED:'Kedaluwarsa'},stTxt=s=>s.status==='SL'&&s.tpHit?'TP'+s.tpHit+' lalu SL':(ST[s.status]||s.status);
 function drawSg(){const L=sgList();if(sgSel>=L.length)sgSel=0;$('sgdot').hidden=!sigs.length;
@@ -230,6 +231,10 @@ async function sgCancel(id){if(!confirm('Batalkan sinyal ini?'))return;const r=a
 async function sgPush(k,v){const r=await api('/api/flow/settings','POST',{push:{[k]:v}});if(r.status==='success')sgLoad(true)}
 function sgCopy(i){const s=sgList()[i];if(!s)return;const t=['AURION FLOW SIGNAL','XAUUSD '+s.side+' ('+(s.type==='INSTANT'?'INSTAN':'LIMIT')+', '+s.source+')','ENTRY: '+f(s.entry),'STOP LOSS: '+f(s.sl),'TP1: '+f(s.tps[0])+' | TP2: '+f(s.tps[1])+' | TP3: '+f(s.tps[2]),'RR 1:'+s.rr,'STATUS: '+stTxt(s)].join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('Sinyal disalin.')).catch(()=>alert(t))}
 setInterval(sgPoll,5000);
+
+const HM={XAUUSD:'chart',AKUN:'wallet',PERFORMANCE:'pulse',HIGH:'bell',SINYAL:'radio',RECAP:'pct',RIWAYAT:'jur',HVN:'layers',ABSORPSI:'shield',HARGA:'price',CVD:'trend',IMBALANCE:'layers',VOLUME:'layers',DINDING:'dom',DOM:'dom',BIG:'bolt',ALERT:'bell',SNAPSHOT:'doc',LEVEL:'ana',KALKULATOR:'calc',KURVA:'trend',POSISI:'wallet',TRANSAKSI:'jur',HASIL:'target',SETUP:'target',KEPUTUSAN:'pulse',YANG:'pulse',ALASAN:'doc',INVALIDASI:'shield',KONTEKS:'clock',BALANCE:'wallet',EQUITY:'trend',FLOATING:'pulse',NET:'trend',WIN:'pct'};
+function icons(){document.querySelectorAll('i[data-i]').forEach(e=>{if(!e.firstChild)e.innerHTML=sv(e.dataset.i)});document.querySelectorAll('h3').forEach(h=>{if(h.querySelector('svg'))return;const n=HM[h.textContent.trim().split(/[\s(]/)[0].replace(/[^A-Z]/g,'')];if(!n)return;h.insertAdjacentHTML('afterbegin',sv(n));const p=h.closest('.pn');if(p&&!p.querySelector('.ci'))p.insertAdjacentHTML('beforeend','<span class="ci">'+sv(n)+'</span>')})}
+if(typeof MutationObserver!=='undefined')new MutationObserver(icons).observe(document.body,{childList:true,subtree:true});
 
 /* ---------- Jurnal ---------- */
 let jd=null;
@@ -257,7 +262,7 @@ if(localStorage.getItem('fnosb')==='1')document.body.classList.add('nosb');
 $('hb').onclick=()=>{const b=document.body;if(b.classList.contains('m'))b.classList.toggle('sbo');else{b.classList.toggle('nosb');localStorage.setItem('fnosb',b.classList.contains('nosb')?'1':'0')}};
 applyMode();
 
-function start(){$('login').hidden=true;$('app').hidden=false;renderSess();pickSess(autoSess());lastBtn();applyMode();renderLv();conn();loadAccs();loadDays();sgPoll();dashLoad();loadPnl();api('/api/flow/abs').then(r=>{if(r.status==='success'&&r.data){AB=r.data.events||[];drawAbs()}})}
+function start(){$('login').hidden=true;$('app').hidden=false;icons();renderSess();pickSess(autoSess());lastBtn();applyMode();renderLv();conn();loadAccs();loadDays();sgPoll();dashLoad();loadPnl();api('/api/flow/abs').then(r=>{if(r.status==='success'&&r.data){AB=r.data.events||[];drawAbs()}})}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 tok?start():($('login').hidden=false);
 </script></body></html>
