@@ -15,7 +15,7 @@ button.bt,.tfs button{background:#ffffff14;color:#fff;border:1px solid var(--ln)
 button.go{background:#fff;color:#080808;font-weight:800}.tfs{display:inline-flex;gap:4px;flex-wrap:wrap}.tfs button.on{background:#fff;color:#080808;font-weight:700}
 .chip{border:1px solid var(--ln);border-radius:99px;padding:5px 11px;font-size:12px;color:var(--mu)}
 .na{padding:26px;text-align:center;color:var(--yl);font-weight:700;letter-spacing:.1em;font-size:13px}
-.ch{width:100%;height:380px}.ch.tall{height:430px}.ch.short{height:150px;margin-top:6px}
+.cw{position:relative}#bub{position:absolute;left:0;top:0;bottom:0;right:58px;pointer-events:none;overflow:hidden}.ch{width:100%;height:380px}.ch.tall{height:430px}.ch.short{height:150px;margin-top:6px}
 #login{position:fixed;inset:0;display:grid;place-items:center;padding:16px}#login form{width:min(340px,100%);display:grid;gap:10px}#le{color:var(--dn);font-size:12px}
 #side{position:fixed;left:0;top:0;bottom:0;width:190px;padding:18px 10px;background:linear-gradient(#0a0a0a8c,#0a0a0a8c),url(side.png) center/cover;border-right:1px solid var(--ln);z-index:5;display:flex;flex-direction:column;gap:5px}
 #side img{width:150px;max-width:100%;object-fit:contain;align-self:flex-start;margin:0 0 14px 4px}#side a{display:flex;align-items:center;gap:10px}#bnav a{display:flex;flex-direction:column;align-items:center;gap:3px}i[data-i]{display:inline-flex;font-style:normal}#side svg.i{width:18px;height:18px;margin:0}#bnav svg.i{width:20px;height:20px;margin:0}.ci{position:absolute;right:14px;top:12px;opacity:.2;pointer-events:none}.ci svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}#side a,#bnav a{padding:10px 12px;border-radius:11px;color:var(--mu);cursor:pointer;border:1px solid transparent;font-size:13px}
@@ -53,7 +53,7 @@ tr.past td{opacity:.5}tr.nx td{background:#ffffff14}
 <div class="pn"><div class="row"><span class="tfs"><button id="pm">&lsaquo;</button><button id="nm">&rsaquo;</button><button id="tdy">Hari ini</button></span><b id="cmn"></b><span id="cms" class="mu"></span></div><div class="cwrap"><div class="cal" id="cal"></div></div></div>
 </section>
 
-<section id="v-chart" class="view"><div class="pn"><div class="row"><span class="tfs" id="ttf"></span><span class="tfs" id="tbar"><button data-k="sig">Sinyal</button><button data-k="vp">Volume Profile</button><button data-k="cvd">CVD</button><button data-k="abs">Absorpsi</button><button data-k="big">Big Trade</button></span></div><div id="tch" class="ch tall"></div><div id="tcv" class="ch short"></div><div id="tna" class="na" hidden>DATA TIDAK TERSEDIA</div><div id="tinf" class="mu" style="font-size:11px;margin-top:6px"></div></div></section>
+<section id="v-chart" class="view"><div class="pn"><div class="row"><span class="tfs" id="ttf"></span><span class="tfs" id="tbar"><button data-k="sig">Sinyal</button><button data-k="vp">Volume Profile</button><button data-k="cvd">CVD</button><button data-k="hvn">HVN</button><button data-k="abs">Absorpsi</button><button data-k="big">Big Trade</button></span></div><div class="cw"><div id="tch" class="ch tall"></div><div id="bub"></div></div><div id="tcv" class="ch short"></div><div id="tna" class="na" hidden>DATA TIDAK TERSEDIA</div><div id="tinf" class="mu" style="font-size:11px;margin-top:6px"></div><div id="binf" class="mu" style="font-size:11px;margin-top:3px"></div></div></section>
 
 <section id="v-depth" class="view"><div class="g">
 <div class="pn"><h3 id="hp">HARGA</h3><div class="big" id="mid">-</div><div class="r"><span class="mu">Broker (EA)</span><b id="brk">-</b></div><div class="r"><span class="mu">Bid / Ask</span><span id="ba">-</span></div><div class="r"><span class="mu">XAUUSDT mentah</span><span id="raw">-</span></div><div class="r"><span class="mu">Selisih broker - Binance</span><span id="off">-</span></div></div>
@@ -101,15 +101,15 @@ setInterval(()=>{$('clk').textContent=tm(Date.now())+' WIB';$('tss').textContent
 /* ---------- WebSocket /flow ---------- */
 function dot(o){$('dot').textContent=o?'Online':'Offline';$('dot').style.color=o?'#fff':''}
 function conn(){if(!tok)return;if(ws){ws.onclose=null;ws.close()}ws=new WebSocket(API.replace('https','wss')+'/flow?token='+encodeURIComponent(tok));ws.onopen=()=>dot(1);ws.onclose=()=>{dot(0);setTimeout(conn,3000)};
-ws.onmessage=e=>{const m=JSON.parse(e.data),t=m.type;if(t==='init'){alerts=m.alerts||[];S=m.stats;B=m.book;SR=m.series?m:null;HV=m.hv||HV;if(m.abs&&!AB.length)AB=m.abs;drawAll();if(cur==='chart')overlays()}
-else if(t==='candle')liveCandle(m);else if(t==='hvn'){HV=m.hv;drawHv()}else if(t==='abs'){AB.unshift(m.ev);AB.length=Math.min(AB.length,100);drawAbs();if(cur==='chart')drawMarkers()}
+ws.onmessage=e=>{const m=JSON.parse(e.data),t=m.type;if(t==='init'){alerts=m.alerts||[];S=m.stats;B=m.book;SR=m.series?m:null;HV=m.hv||HV;if(m.abs&&!AB.length)AB=m.abs;if(m.trades&&!bigs.length)bigs=m.trades;drawAll();if(cur==='chart')overlays()}
+else if(t==='candle')liveCandle(m);else if(t==='hvn'){HV=m.hv;drawHv();if(cur==='chart')drawOverlays()}else if(t==='abs'){AB.unshift(m.ev);AB.length=Math.min(AB.length,100);drawAbs();if(cur==='chart')drawMarkers()}
 else if(t==='abs_upd'){const q=AB.find(z=>z.id===m.id);if(q){q.r=m.r;drawAbs()}}else if(t==='stats'){S=m;drawStats();if(cur==='chart')overlays()}else if(t==='series'){SR=m;drawSeries();if(cur==='chart')drawCvd()}
-else if(t==='alert'){alerts.unshift(m.alert);alerts.length=Math.min(alerts.length,100);unread++;drawAlerts()}else if(t==='trade'){bigs.unshift(m);bigs.length=Math.min(bigs.length,40);drawBig();if(cur==='chart'&&T.on.big)drawMarkers()}else if(m.mid!==undefined){B=m;drawBook()}}}
+else if(t==='alert'){alerts.unshift(m.alert);alerts.length=Math.min(alerts.length,100);unread++;drawAlerts()}else if(t==='trade'){bigs.unshift(m);bigs.length=Math.min(bigs.length,300);drawBig();if(cur==='chart'&&T.on.big)drawMarkers()}else if(m.mid!==undefined){B=m;drawBook()}}}
 const OF=()=>S&&S.offset!=null?S.offset:(B&&B.offset!=null?B.offset:null),bp=p=>f(p+(OF()||0));
 
 /* ---------- chart (Dashboard polos + Terminal) ---------- */
 const TZ=25200,TFS={M1:60,M5:300,M15:900,M30:1800,H1:3600,H4:14400};
-const D={tf:localStorage.getItem('dtf')||'M5'},T={tf:localStorage.getItem('ttf')||'M5',on:{sig:1,vp:1,cvd:1,abs:1,big:0},times:[],ln:[],vl:[]};
+const D={tf:localStorage.getItem('dtf')||'M5'},T={tf:localStorage.getItem('ttf')||'M5',on:{sig:1,vp:1,cvd:1,hvn:1,abs:1,big:1},times:[],ln:[],vl:[]};
 let chartTerminal,candleSeries,cvdChart,cvdSeries;
 const mk=el=>LightweightCharts.createChart(el,{autoSize:true,layout:{background:{color:'transparent'},textColor:'#9aa3b2'},grid:{vertLines:{color:'#ffffff0d'},horzLines:{color:'#ffffff0d'}},rightPriceScale:{borderColor:'#ffffff33'},timeScale:{borderColor:'#ffffff33',timeVisible:true}});
 const CS={upColor:'#4ade80',downColor:'#f87171',borderVisible:false,wickUpColor:'#4ade80',wickDownColor:'#f87171'};
@@ -121,10 +121,25 @@ async function termLoad(){if(!chartTerminal){chartTerminal=mk($('tch'));candleSe
 function liveCandle(m){const c={...m.c,time:m.c.time+TZ};try{if(D.s&&D.tf===m.tf&&c.time)D.s.update(c)}catch(e){}try{if(candleSeries&&T.tf===m.tf){candleSeries.update(c);if(c.time>T.times[T.times.length-1]){T.times.push(c.time);drawCvd()}}}catch(e){}}
 function drawSignalLines(s){T.ln.forEach(l=>candleSeries.removePriceLine(l));T.ln=[];if(!s)return;const L=(p,c,t)=>{if(isFinite(p))T.ln.push(candleSeries.createPriceLine({price:+p,color:c,lineWidth:1,lineStyle:LightweightCharts.LineStyle.Dashed,axisLabelVisible:true,title:t}))};L(s.entry,'#ffffff','ENTRY '+s.side);L(s.sl,'#f87171','SL');(s.tps||[]).slice(0,3).forEach((p,i)=>L(p,'#4ade80','TP'+(i+1)))}
 function drawVolumeProfile(poc,vah,val){T.vl.forEach(l=>candleSeries.removePriceLine(l));T.vl=[];if(poc==null)return;[[poc,'#facc15','POC',0],[vah,'#9aa3b2','VAH',2],[val,'#9aa3b2','VAL',2]].forEach(([p,c,t,s])=>T.vl.push(candleSeries.createPriceLine({price:p,color:c,lineWidth:1,lineStyle:s,axisLabelVisible:true,title:t})))}
-function drawMarkers(abs){if(!candleSeries)return;const t0=T.times[0]||0,b=t=>Math.floor(t/1000/TFS[T.tf])*TFS[T.tf]+TZ,M=[];
-if(T.on.abs)(abs||AB).filter(e=>e.level==='heavy'&&b(e.t)>=t0).forEach(e=>M.push({time:b(e.t),position:e.side==='bid'?'belowBar':'aboveBar',color:e.side==='bid'?'#4ade80':'#f87171',shape:e.side==='bid'?'arrowUp':'arrowDown',text:'ABS'}));
-if(T.on.big)bigs.filter(x=>b(x.t)>=t0).forEach(x=>M.push({time:b(x.t),position:x.side==='buy'?'belowBar':'aboveBar',color:x.side==='buy'?'#4ade80':'#f87171',shape:'circle',text:'BT'}));
-M.sort((a,c)=>a.time-c.time);candleSeries.setMarkers(M)}
+/* ---------- overlay chart: HVN (garis) + bubble Big Trade (terisi) + bubble Absorpsi (cincin) ---------- */
+let hvLines=[];
+function drawOverlays(data){if(!candleSeries)return;const d=data||{},hv=(d.hv||HV||{}).today,o=d.off!=null?d.off:(OF()||0),LS=LightweightCharts.LineStyle;
+hvLines.forEach(l=>candleSeries.removePriceLine(l));hvLines=[];
+if(T.on.hvn&&hv&&hv.hvn)hv.hvn.forEach(z=>{const L=(p,w,c,st,t)=>hvLines.push(candleSeries.createPriceLine({price:p,color:c,lineWidth:w,lineStyle:st,axisLabelVisible:!!t,title:t||''}));L(z.price+o,4,'rgba(250,204,21,.30)',LS.Solid,'HVN '+z.pct+'%');L(z.lo+o,1,'rgba(250,204,21,.45)',LS.Dotted);L(z.hi+o,1,'rgba(250,204,21,.45)',LS.Dotted)});
+candleSeries.setMarkers([]);drawBubbles(d)}
+function drawMarkers(){drawOverlays()}
+function drawBubbles(d){d=d&&d.bigs!==undefined||d&&d.abs!==undefined?d:{};const el=$('bub');if(!el)return;let h='',nb=0,na=0,nh=0;
+if(chartTerminal&&cur==='chart'){const k=TFS[T.tf],o=d.off!=null?d.off:(OF()||0),t0=T.times[0]||0,bk=t=>Math.floor(t/1000/k)*k+TZ,Q=[];
+if(T.on.big)(d.bigs||bigs).forEach(x=>{if(bk(x.t)>=t0)Q.push({k:'b',t:bk(x.t),p:x.price+o,q:x.qty,s:x.side})});
+if(T.on.abs)(d.abs||AB).forEach(e=>{if(bk(e.t)>=t0)Q.push({k:'a',t:bk(e.t),p:e.bp!=null?e.bp:e.price+o,q:e.vol,s:e.side==='bid'?'buy':'sell',hv:e.level==='heavy'})});
+const mx=kd=>Math.max(1e-9,...Q.filter(x=>x.k===kd).map(x=>x.q)),mb=mx('b'),ma=mx('a');nb=Q.filter(x=>x.k==='b').length;na=Q.filter(x=>x.k==='a').length;nh=Q.filter(x=>x.k==='a'&&x.hv).length;
+Q.forEach(x=>{x.d=14+(x.k==='b'?32*Math.sqrt(x.q/mb):26*Math.sqrt(x.q/ma));x.X=chartTerminal.timeScale().timeToCoordinate(x.t);x.Y=candleSeries.priceToCoordinate(x.p)});
+Q.filter(x=>x.X!=null&&x.Y!=null).sort((a,c)=>c.d-a.d).forEach(x=>{const c=x.s==='buy'?'74,222,128':'248,113,113',txt=f(x.q,x.q<10?2:0);let st;
+if(x.k==='b')st=`background:rgba(${c},.38);border:1px solid rgba(${c},.95)`;else if(x.hv)st=`background:rgba(${c},.10);border:3px solid rgba(${c},.95);box-shadow:0 0 10px rgba(250,204,21,.8)`;else st=`background:rgba(${c},.05);border:1px dashed rgba(${c},.6)`;
+h+=`<div style="position:absolute;left:${x.X-x.d/2}px;top:${x.Y-x.d/2}px;width:${x.d}px;height:${x.d}px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;${st}">${x.k==='b'||x.hv?txt:''}</div>`})}
+if(el._h!==h){el._h=h;el.innerHTML=h}
+const bi=$('binf'),tx=cur==='chart'?`Bubble terisi = Big Trade (${nb}) | cincin kuning = Absorpsi heavy (${nh}), cincin putus-putus = absorpsi biasa (${na-nh}); hijau = beli, merah = jual.`+(T.on.big&&!nb?' Belum ada trade besar di rentang chart (ambang otomatis persentil 99).':''):'';if(bi&&bi._t!==tx){bi._t=tx;bi.textContent=tx}}
+setInterval(drawBubbles,300);
 function drawCvd(){if(!cvdSeries)return;$('tcv').hidden=!T.on.cvd;if(!T.on.cvd)return;const bk={},s=SR&&SR.series||[],k0=TFS[T.tf];for(let i=1;i<s.length;i++){const k=Math.floor(s[i][0]/1000/k0)*k0+TZ;bk[k]=(bk[k]||0)+s[i][1]-s[i-1][1]}cvdSeries.setData(T.times.map(t=>({time:t,value:bk[t]||0,color:(bk[t]||0)>=0?'#4ade80':'#f87171'})))}
 function overlays(){if(!candleSeries)return;const p=S&&S.profile,o=OF()||0;drawCvd();drawSignalLines(T.on.sig?sigs[0]:null);T.on.vp&&p?drawVolumeProfile(p.poc+o,p.vah+o,p.val+o):drawVolumeProfile();drawMarkers();$('tinf').textContent=sigs.length?'Sinyal aktif: '+sigs.length+' (garis menampilkan yang terbaru)':'Belum ada sinyal aktif'}
 $('tbar').onclick=e=>{const k=e.target.dataset.k;if(!k)return;T.on[k]=T.on[k]?0:1;e.target.classList.toggle('on',!!T.on[k]);overlays()};
